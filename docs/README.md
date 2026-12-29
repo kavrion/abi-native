@@ -14,8 +14,15 @@
   `repos/abi-native`, package `abi-native`).
 - Crate sin dependencias externas, `no_std` fuera de tests y
   `#![forbid(unsafe_code)]`; 3 tests de host (`KnaVersion`/features incluidas).
-- Corte 2026-12-29: `kernel-services` (705 tests) expone hooks/codecs/APIs
-  neutros y cache `CURRENT_ABI`; la personalidad Linux instala sus hooks con
+- Corte 2026-12-29: `kernel-services` (703 tests) expone hooks/codecs/APIs
+  neutrales y cache `CURRENT_ABI` sin semántica Linux; la personalidad Linux
+  (811 tests default = 50 contrato + 761 adaptador) instala sus políticas con
   `abi-linux::dispatch::install_kernel_hooks()` y sus vistas con
-  `abi-linux::linux_views::install()`; `abi-native` sigue aislada de
+  `abi-linux::linux_views::install()`, y concentra uAPI/codecs como rtnetlink,
+  `F_SEAL_*`, DRM master/auth, prioridad CFS, ELF64, `uevent` y device numbers.
+  `kernel-core` usa `Strict` por defecto (`AllowUser` solo lo instala
+  `abi-linux/src/linux_entry.rs`), no hay wrapper `plan_main` de producción ni
+  catálogos Linux en `repos/fs` (fallbacks neutrales vacíos) ni tablas rtnetlink
+  en `repos/net` (modelo neutral). La deuda residual honesta queda en servicios
+  y `kernel-fs` según `repos/abi/docs/estado.md`; `abi-native` sigue aislada de
   `abi-linux` y mantiene 3 tests.

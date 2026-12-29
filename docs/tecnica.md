@@ -51,9 +51,21 @@ KNA-1 del kernel con la tabla de syscalls versionada de `kavrion-abi`.
   es una consola de línea en contexto kernel (`repos/kernel/src/native.rs`).
 - El perfil Arch-compat activa explícitamente la feature `abi-linux` (y fija
   PID 1 a `AbiId::LINUX`); el build por defecto no enlaza `abi-linux`.
-- Corte 2026-12-29: `kernel-services` (705 tests) ya no contiene semántica
+- Corte 2026-12-29: `kernel-services` (703 tests) ya no contiene semántica
   Linux de red, DRM/input, proceso/exec/señales/file caps, vistas, consola,
   poll/select, SysV IPC ni klog; está en `repos/abi-linux` (`seccomp/`,
   `signal_frame.rs`, `security_uapi/`, `linux_views/`, `dispatch/`) y se conecta
-  mediante hooks/APIs neutrales y `CURRENT_ABI`. `abi-native` no cambia su
-  contrato y mantiene 3 tests.
+  mediante hooks/APIs neutrales y `CURRENT_ABI`. Tras la pasada de
+  extracción/neutralización, `abi-linux` (811 tests default = 50 contrato + 761
+  adaptador) posee la tabla CFS/nice, parseo ELF64, `F_SEAL_*`, hooks de montaje
+  y layout Linux, master/auth/VT DRM, mapeo rtnetlink, parser `uevent`, device
+  numbers, credenciales, wait status, eventfd, namespaces, `BLK*` y
+  `pending_address_writer`; `kernel-core` usa `Strict` por defecto y `AllowUser`
+  solo lo instala `abi-linux/src/linux_entry.rs`; no hay wrapper `plan_main` de
+  producción ni catálogos Linux en `repos/fs` (fallbacks neutrales vacíos) ni
+  tablas rtnetlink en `repos/net` (modelo neutral en `network`/`netlink::route`).
+  La deuda residual honesta queda acotada en servicios (sesión/tty/fork POSIX,
+  DAC chmod/chown, opciones tmpfs, rutas/sysfs DRM, `ping_group_range`,
+  comentarios UTS y catálogo devfs de test-support) y `kernel-fs` (codec
+  9P2000.L en `ninep/wire.rs` y comentarios de vistas). `abi-native` no cambia
+  su contrato y mantiene 3 tests.

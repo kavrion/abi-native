@@ -22,10 +22,12 @@ como `-errno`.
   `EXIT`/consola/tiempo; `TASK_SPAWN` queda reservado con `NotSupported`.
 - La ABI Linux vive fuera de este crate, en `abi-linux` (opcional, no default;
   el perfil Arch-compat la activa con la feature `abi-linux`).
-- Corte 2026-12-29: los servicios neutrales (`kernel-services`, 705 tests)
-  exponen hooks/codecs/APIs ABI neutrales y cache `CURRENT_ABI`; `abi-native`
-  no instala hooks Linux, sigue dependiendo solo de `kavrion-abi` y mantiene 3
-  tests.
+- Corte 2026-12-29: los servicios neutrales (`kernel-services`, 703 tests)
+  exponen hooks/codecs/APIs ABI neutrales y cache `CURRENT_ABI` sin semántica
+  Linux; tras la pasada de extracción/neutralización, `abi-linux` concentra la
+  uAPI/políticas/codecs Linux y `kernel-core` usa `Strict` por defecto
+  (`AllowUser` solo lo instala `abi-linux`). `abi-native` no instala hooks Linux,
+  sigue dependiendo solo de `kavrion-abi` y mantiene 3 tests.
 
 ## Build y tests
 
