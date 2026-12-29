@@ -79,6 +79,20 @@ mod tests {
     }
 
     #[test]
+    fn descriptor_tracks_current_kna_features() {
+        use kavrion_abi::syscall::{KnaVersion, feature};
+
+        let descriptor = NativePersonality::descriptor();
+        let version = KnaVersion::CURRENT;
+        assert_eq!(descriptor.abi_major, version.abi_major);
+        assert_eq!(descriptor.abi_minor, version.abi_minor);
+        for bit in [feature::HANDLE_FS, feature::TIMERS, feature::VM] {
+            assert_eq!(version.features & bit, bit);
+        }
+        assert_eq!(version.features & feature::ASYNC_SOCKETS, 0);
+    }
+
+    #[test]
     fn adapter_routes_raw_registers_and_status_codes() {
         let personality = NativePersonality::new(fake_dispatch);
         assert!(personality.matches(AbiId::NATIVE));
