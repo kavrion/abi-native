@@ -1,0 +1,10 @@
+[package]
+name = "abi-native"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "GPL-3.0-or-later OR LicenseRef-Kavrion-Commercial"
+description = "Kavrion Native ABI 1 (KNA-1) default personality adapter"
+
+[dependencies]
+kavrion-abi = { path = "../abi" }
