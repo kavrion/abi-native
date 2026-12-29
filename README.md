@@ -15,7 +15,7 @@ como `-errno`.
   descriptor, features KNA vigentes, enrutado de registros y códigos de estado.
 - Es la personalidad default de `kernel` (`default = ["abi-native"]`,
   `native-only`); sin la feature `abi-linux`, `init.rs` ejecuta el init nativo
-  `src/native.rs` y el default de tareas de `kernel-services` es
+  `repos/kernel/src/native.rs` y el default de tareas de `kernel-services` es
   `AbiId::NATIVE`.
 - El dispatcher KNA-1 del kernel cubre handles, canales, eventos, VM con W^X,
   FS básico por handles y timers además de `VERSION`/`TASK_SELF`/`YIELD`/
